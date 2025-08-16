@@ -92,7 +92,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/students", async (req, res) => {
     try {
-      const validatedData = insertStudentSchema.parse(req.body);
+      // Преобразование строки даты в объект Date
+      const data = { ...req.body };
+      if (data.membershipExpiry && typeof data.membershipExpiry === 'string') {
+        data.membershipExpiry = new Date(data.membershipExpiry);
+      }
+      
+      const validatedData = insertStudentSchema.parse(data);
       const student = await storage.createStudent(validatedData);
       res.status(201).json(student);
     } catch (error) {
@@ -105,7 +111,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/students/:id", async (req, res) => {
     try {
-      const validatedData = insertStudentSchema.partial().parse(req.body);
+      // Преобразование строки даты в объект Date
+      const data = { ...req.body };
+      if (data.membershipExpiry && typeof data.membershipExpiry === 'string') {
+        data.membershipExpiry = new Date(data.membershipExpiry);
+      }
+      
+      const validatedData = insertStudentSchema.partial().parse(data);
       const student = await storage.updateStudent(req.params.id, validatedData);
       if (!student) {
         return res.status(404).json({ message: "Ученик не найден" });
@@ -216,7 +228,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/sessions", async (req, res) => {
     try {
-      const validatedData = insertSessionSchema.parse(req.body);
+      // Преобразование строк дат в объекты Date
+      const data = { ...req.body };
+      if (data.startTime && typeof data.startTime === 'string') {
+        data.startTime = new Date(data.startTime);
+      }
+      if (data.endTime && typeof data.endTime === 'string') {
+        data.endTime = new Date(data.endTime);
+      }
+      
+      const validatedData = insertSessionSchema.parse(data);
       const session = await storage.createSession(validatedData);
       res.status(201).json(session);
     } catch (error) {
@@ -229,7 +250,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/sessions/:id", async (req, res) => {
     try {
-      const validatedData = insertSessionSchema.partial().parse(req.body);
+      // Преобразование строк дат в объекты Date
+      const data = { ...req.body };
+      if (data.startTime && typeof data.startTime === 'string') {
+        data.startTime = new Date(data.startTime);
+      }
+      if (data.endTime && typeof data.endTime === 'string') {
+        data.endTime = new Date(data.endTime);
+      }
+      
+      const validatedData = insertSessionSchema.partial().parse(data);
       const session = await storage.updateSession(req.params.id, validatedData);
       if (!session) {
         return res.status(404).json({ message: "Занятие не найдено" });
