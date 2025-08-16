@@ -92,7 +92,7 @@ export default function StudentForm({ student, onSuccess }: StudentFormProps) {
       parentName: data.parentName || null,
       parentPhone: data.parentPhone || null,
       membershipType: data.membershipType,
-      membershipExpiry: data.membershipExpiryDate ? new Date(data.membershipExpiryDate).toISOString() : null,
+      membershipExpiry: data.membershipExpiryDate ? new Date(data.membershipExpiryDate) : null,
       remainingSessions: data.remainingSessions || 0,
       isActive: data.isActive ?? true,
     };

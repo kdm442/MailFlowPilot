@@ -111,8 +111,8 @@ export default function SessionForm({ session, trainers, students, trainingTypes
 
     const submitData = {
       ...data,
-      startTime: startDateTime.toISOString(),
-      endTime: endDateTime.toISOString(),
+      startTime: startDateTime,
+      endTime: endDateTime,
       studentIds: selectedStudents,
       revenue: revenue.toString(),
       trainerPayment: trainerPayment.toString(),
