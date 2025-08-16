@@ -114,11 +114,14 @@ export default function Students() {
               Добавить ученика
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-2xl" aria-describedby="student-form-description">
             <DialogHeader>
               <DialogTitle>
                 {editingStudent ? "Редактировать ученика" : "Новый ученик"}
               </DialogTitle>
+              <div id="student-form-description" className="sr-only">
+                {editingStudent ? "Форма для редактирования данных ученика" : "Форма для добавления нового ученика"}
+              </div>
             </DialogHeader>
             <StudentForm 
               student={editingStudent}

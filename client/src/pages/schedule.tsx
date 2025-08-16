@@ -72,11 +72,14 @@ export default function Schedule() {
               Добавить занятие
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-3xl">
+          <DialogContent className="max-w-3xl" aria-describedby="session-form-description">
             <DialogHeader>
               <DialogTitle>
                 {editingSession ? "Редактировать занятие" : "Новое занятие"}
               </DialogTitle>
+              <div id="session-form-description" className="sr-only">
+                {editingSession ? "Форма для редактирования занятия" : "Форма для создания нового занятия"}
+              </div>
             </DialogHeader>
             <SessionForm 
               session={editingSession}

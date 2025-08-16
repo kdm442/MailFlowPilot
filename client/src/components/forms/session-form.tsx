@@ -58,10 +58,11 @@ export default function SessionForm({ session, trainers, students, trainingTypes
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка создания занятия:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось создать занятие",
+        description: error?.response?.data?.message || "Не удалось создать занятие",
         variant: "destructive",
       });
     },
@@ -78,10 +79,11 @@ export default function SessionForm({ session, trainers, students, trainingTypes
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка обновления занятия:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось обновить занятие",
+        description: error?.response?.data?.message || "Не удалось обновить занятие",
         variant: "destructive",
       });
     },

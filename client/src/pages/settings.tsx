@@ -156,11 +156,14 @@ export default function Settings() {
                   Добавить тип
                 </Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent aria-describedby="training-type-form-description">
                 <DialogHeader>
                   <DialogTitle>
                     {editingType ? "Редактировать тип тренировки" : "Новый тип тренировки"}
                   </DialogTitle>
+                  <div id="training-type-form-description" className="sr-only">
+                    {editingType ? "Форма для редактирования типа тренировки" : "Форма для создания нового типа тренировки"}
+                  </div>
                 </DialogHeader>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

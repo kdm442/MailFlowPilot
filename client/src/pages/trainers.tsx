@@ -92,11 +92,14 @@ export default function Trainers() {
               Добавить тренера
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-2xl" aria-describedby="trainer-form-description">
             <DialogHeader>
               <DialogTitle>
                 {editingTrainer ? "Редактировать тренера" : "Новый тренер"}
               </DialogTitle>
+              <div id="trainer-form-description" className="sr-only">
+                {editingTrainer ? "Форма для редактирования данных тренера" : "Форма для добавления нового тренера"}
+              </div>
             </DialogHeader>
             <TrainerForm 
               trainer={editingTrainer}

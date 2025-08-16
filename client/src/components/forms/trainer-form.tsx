@@ -55,10 +55,11 @@ export default function TrainerForm({ trainer, onSuccess }: TrainerFormProps) {
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка создания тренера:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось создать тренера",
+        description: error?.response?.data?.message || "Не удалось создать тренера",
         variant: "destructive",
       });
     },
@@ -74,26 +75,34 @@ export default function TrainerForm({ trainer, onSuccess }: TrainerFormProps) {
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка обновления тренера:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось обновить тренера",
+        description: error?.response?.data?.message || "Не удалось обновить тренера",
         variant: "destructive",
       });
     },
   });
 
   const onSubmit = (data: TrainerFormData) => {
+    console.log('Отправка данных тренера:', data);
+    
     const specializations = specializationsText
       .split(",")
       .map(s => s.trim())
       .filter(s => s.length > 0);
 
     const submitData = {
-      ...data,
-      specializations,
+      name: data.name,
+      phone: data.phone,
+      email: data.email || null,
       hourlyRate: data.hourlyRate,
+      specializations,
+      isActive: data.isActive ?? true,
     };
+
+    console.log('Подготовленные данные для отправки:', submitData);
 
     if (trainer) {
       updateTrainerMutation.mutate(submitData);

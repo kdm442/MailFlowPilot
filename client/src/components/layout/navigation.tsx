@@ -30,18 +30,18 @@ export default function Navigation() {
             
             return (
               <Link key={item.href} href={item.href}>
-                <a 
+                <div 
                   className={cn(
-                    "flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                    "flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer",
                     isActive 
-                      ? "text-primary bg-primary/10" 
+                      ? "text-primary bg-blue-50" 
                       : "text-muted-foreground hover:text-foreground hover:bg-accent"
                   )}
                   data-testid={`nav-link-${item.href.slice(1) || 'home'}`}
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>
-                </a>
+                </div>
               </Link>
             );
           })}

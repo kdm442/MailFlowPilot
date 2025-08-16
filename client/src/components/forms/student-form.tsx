@@ -52,10 +52,11 @@ export default function StudentForm({ student, onSuccess }: StudentFormProps) {
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка создания ученика:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось создать ученика",
+        description: error?.response?.data?.message || "Не удалось создать ученика",
         variant: "destructive",
       });
     },
@@ -71,20 +72,32 @@ export default function StudentForm({ student, onSuccess }: StudentFormProps) {
       });
       onSuccess?.();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error('Ошибка обновления ученика:', error);
       toast({
         title: "Ошибка",
-        description: "Не удалось обновить ученика",
+        description: error?.response?.data?.message || "Не удалось обновить ученика",
         variant: "destructive",
       });
     },
   });
 
   const onSubmit = (data: StudentFormData) => {
+    console.log('Отправка данных студента:', data);
+    
     const submitData = {
-      ...data,
+      name: data.name,
+      age: data.age,
+      phone: data.phone,
+      parentName: data.parentName || null,
+      parentPhone: data.parentPhone || null,
+      membershipType: data.membershipType,
       membershipExpiry: data.membershipExpiryDate ? new Date(data.membershipExpiryDate).toISOString() : null,
+      remainingSessions: data.remainingSessions || 0,
+      isActive: data.isActive ?? true,
     };
+
+    console.log('Подготовленные данные для отправки:', submitData);
 
     if (student) {
       updateStudentMutation.mutate(submitData);
