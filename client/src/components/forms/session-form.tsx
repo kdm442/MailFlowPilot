@@ -90,6 +90,18 @@ export default function SessionForm({ session, trainers, students, trainingTypes
   });
 
   const onSubmit = (data: SessionFormData) => {
+    console.log('Отправка формы:', data); // Добавляю логирование
+    
+    // Проверяем, что все обязательные поля заполнены
+    if (!data.trainerId || !data.trainingTypeId || selectedStudents.length === 0) {
+      toast({
+        title: "Ошибка",
+        description: "Заполните все обязательные поля и выберите учеников",
+        variant: "destructive",
+      });
+      return;
+    }
+
     const selectedTrainingType = trainingTypes.find(t => t.id === data.trainingTypeId);
     const selectedTrainer = trainers.find(t => t.id === data.trainerId);
     
@@ -97,6 +109,16 @@ export default function SessionForm({ session, trainers, students, trainingTypes
       toast({
         title: "Ошибка",
         description: "Выберите тренера и тип тренировки",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Проверяем количество учеников
+    if (selectedStudents.length > selectedTrainingType.maxStudents) {
+      toast({
+        title: "Ошибка",
+        description: `Превышено максимальное количество учеников (${selectedTrainingType.maxStudents})`,
         variant: "destructive",
       });
       return;
@@ -117,6 +139,8 @@ export default function SessionForm({ session, trainers, students, trainingTypes
       revenue: revenue.toString(),
       trainerPayment: trainerPayment.toString(),
     };
+
+    console.log('Данные для отправки:', submitData); // Добавляю логирование
 
     if (session) {
       updateSessionMutation.mutate(submitData);
@@ -326,6 +350,8 @@ export default function SessionForm({ session, trainers, students, trainingTypes
             disabled={
               createSessionMutation.isPending || 
               updateSessionMutation.isPending ||
+              !form.watch("trainerId") ||
+              !form.watch("trainingTypeId") ||
               selectedStudents.length === 0 ||
               (selectedTrainingType && selectedStudents.length > selectedTrainingType.maxStudents)
             }

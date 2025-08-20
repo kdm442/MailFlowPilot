@@ -47,14 +47,27 @@ export default function Schedule() {
   });
 
   const handleDialogClose = () => {
+    console.log('Закрытие диалога'); // Добавляю логирование
     setIsDialogOpen(false);
     setEditingSession(null);
   };
 
   const handleEditSession = (session: Session) => {
+    console.log('Редактирование занятия:', session); // Добавляю логирование
     setEditingSession(session);
     setIsDialogOpen(true);
   };
+
+  // Добавляю логирование для отладки
+  console.log('Состояние компонента Schedule:', {
+    isDialogOpen,
+    selectedDate,
+    editingSession,
+    sessionsCount: sessions.length,
+    trainersCount: trainers.length,
+    studentsCount: students.length,
+    trainingTypesCount: trainingTypes.length
+  });
 
   return (
     <div className="space-y-6">
@@ -72,13 +85,13 @@ export default function Schedule() {
               Добавить занятие
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-3xl" aria-describedby="session-form-description">
+          <DialogContent className="max-w-3xl">
             <DialogHeader>
               <DialogTitle>
                 {editingSession ? "Редактировать занятие" : "Новое занятие"}
               </DialogTitle>
-              <div id="session-form-description" className="sr-only">
-                {editingSession ? "Форма для редактирования занятия" : "Форма для создания нового занятия"}
+              <div className="text-sm text-muted-foreground">
+                {editingSession ? "Измените параметры занятия" : "Заполните форму для создания нового занятия"}
               </div>
             </DialogHeader>
             <SessionForm 

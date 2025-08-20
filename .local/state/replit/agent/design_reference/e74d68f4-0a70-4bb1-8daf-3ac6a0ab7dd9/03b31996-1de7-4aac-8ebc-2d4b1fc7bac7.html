@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БизнесУправление - Платформа автоматизации клиентского сервиса</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af'
+                        },
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex min-h-screen">
+        
+        <!-- @COMPONENT: Sidebar -->
+        <div class="fixed left-0 top-0 h-full w-72 bg-white border-r border-gray-200 z-10">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cogs text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">БизнесУправление</h1>
+                        <p class="text-sm text-gray-500">Про версия</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-2">
+                <div class="mb-6">
+                    <div class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3 px-3">Основное</div>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 bg-primary-50 text-primary-600 rounded-lg font-medium">
+                        <i class="fas fa-envelope w-5"></i>
+                        <span>Email Автоматизация</span>
+                        <span class="ml-auto bg-orange-500 text-white text-xs px-2 py-1 rounded-full">24</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Дашборд</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-users w-5"></i>
+                        <span>CRM Клиенты</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-clipboard-list w-5"></i>
+                        <span>Заказ-наряды</span>
+                    </a>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3 px-3">Управление</div>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-boxes w-5"></i>
+                        <span>Склад</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-ruble-sign w-5"></i>
+                        <span>Финансы</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-user-tie w-5"></i>
+                        <span>Сотрудники</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-calendar-alt w-5"></i>
+                        <span>Планировщик</span>
+                    </a>
+                </div>
+                
+                <div>
+                    <div class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3 px-3">Отчёты</div>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Аналитика</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-file-export w-5"></i>
+                        <span>Экспорт данных</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <!-- Profile image of a business professional -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Профиль пользователя" class="w-10 h-10 rounded-full" />
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Иван Петров</p>
+                        <p class="text-xs text-gray-500">Администратор</p>
+                    </div>
+                    <button class="p-2 text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+        
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 ml-72">
+            
+            <!-- @COMPONENT: TopBar -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Email Автоматизация</h2>
+                        <p class="text-gray-600">Организация и категоризация входящих писем по приоритету</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="relative p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium">
+                            <i class="fas fa-plus mr-2"></i>
+                            Новое правило
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopBar -->
+            
+            <main class="p-6 space-y-6">
+                
+                <!-- @COMPONENT: StatsCards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Всего писем</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2" data-bind="stats.totalEmails">2,847</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4 text-sm">
+                            <span class="text-green-500 font-medium">+12%</span>
+                            <span class="text-gray-500 ml-2">за последнюю неделю</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Высокий приоритет</p>
+                                <p class="text-3xl font-bold text-orange-500 mt-2" data-bind="stats.highPriority">124</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-orange-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4 text-sm">
+                            <span class="text-red-500 font-medium">+8%</span>
+                            <span class="text-gray-500 ml-2">требует внимания</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Обработано</p>
+                                <p class="text-3xl font-bold text-green-500 mt-2" data-bind="stats.processed">2,189</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4 text-sm">
+                            <span class="text-gray-500">Скорость ответа:</span>
+                            <span class="text-gray-900 font-medium ml-1">2.4 ч</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Автоматизация</p>
+                                <p class="text-3xl font-bold text-primary-500 mt-2" data-bind="stats.automation">87%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-robot text-primary-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4 text-sm">
+                            <span class="text-green-500 font-medium">+15%</span>
+                            <span class="text-gray-500 ml-2">эффективности</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatsCards -->
+                
+                <!-- @COMPONENT: EmailManagementSection -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- @COMPONENT: EmailQueue -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-gray-900">Очередь писем</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <select class="border border-gray-300 rounded-lg px-3 py-1 text-sm bg-white">
+                                            <option>Все категории</option>
+                                            <option>Жалобы</option>
+                                            <option>Запросы</option>
+                                            <option>Техподдержка</option>
+                                        </select>
+                                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-filter"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="divide-y divide-gray-200">
+                                <!-- @MAP: emails.map(email => ( -->
+                                <div class="p-4 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-3 h-3 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-sm font-medium text-gray-900 truncate" data-bind="email.sender">Анна Иванова</p>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                                        Высокий
+                                                    </span>
+                                                    <span class="text-xs text-gray-500" data-bind="email.time">10:34</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-900 mt-1 font-medium" data-bind="email.subject">Проблема с доставкой заказа №12455</p>
+                                            <p class="text-sm text-gray-500 mt-1 truncate" data-bind="email.preview">Заказ не доставлен в указанное время, требуется срочное решение...</p>
+                                            <div class="flex items-center mt-2 space-x-4">
+                                                <span class="text-xs text-gray-500"><i class="fas fa-tag mr-1"></i>Жалоба</span>
+                                                <span class="text-xs text-gray-500"><i class="fas fa-user mr-1"></i>Не назначено</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-3 h-3 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-sm font-medium text-gray-900 truncate">Сергей Петрович</p>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                                        Средний
+                                                    </span>
+                                                    <span class="text-xs text-gray-500">09:15</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-900 mt-1 font-medium">Вопрос по гарантийному обслуживанию</p>
+                                            <p class="text-sm text-gray-500 mt-1 truncate">Здравствуйте! Подскажите пожалуйста условия гарантии на...</p>
+                                            <div class="flex items-center mt-2 space-x-4">
+                                                <span class="text-xs text-gray-500"><i class="fas fa-tag mr-1"></i>Консультация</span>
+                                                <span class="text-xs text-gray-500"><i class="fas fa-user mr-1"></i>М. Сидорова</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-3 h-3 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-sm font-medium text-gray-900 truncate">Елена Васильевна</p>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                        Низкий
+                                                    </span>
+                                                    <span class="text-xs text-gray-500">08:42</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-900 mt-1 font-medium">Благодарность за качественное обслуживание</p>
+                                            <p class="text-sm text-gray-500 mt-1 truncate">Спасибо большое за отличную работу вашего сервисного центра...</p>
+                                            <div class="flex items-center mt-2 space-x-4">
+                                                <span class="text-xs text-gray-500"><i class="fas fa-tag mr-1"></i>Отзыв</span>
+                                                <span class="text-xs text-gray-500"><i class="fas fa-user mr-1"></i>А. Николаев</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-3 h-3 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-sm font-medium text-gray-900 truncate">Дмитрий Александрович</p>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                        Техподдержка
+                                                    </span>
+                                                    <span class="text-xs text-gray-500">07:28</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-900 mt-1 font-medium">Проблемы с работой приложения</p>
+                                            <p class="text-sm text-gray-500 mt-1 truncate">При попытке входа в личный кабинет появляется ошибка...</p>
+                                            <div class="flex items-center mt-2 space-x-4">
+                                                <span class="text-xs text-gray-500"><i class="fas fa-tag mr-1"></i>Техподдержка</span>
+                                                <span class="text-xs text-gray-500"><i class="fas fa-user mr-1"></i>И. Козлов</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                            
+                            <div class="p-4 border-t border-gray-200">
+                                <button class="w-full text-center text-primary-600 hover:text-primary-700 font-medium text-sm py-2">
+                                    Загрузить еще письма
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: EmailQueue -->
+                    
+                    <!-- @COMPONENT: AutomationRules -->
+                    <div>
+                        <div class="bg-white rounded-xl border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">Правила автоматизации</h3>
+                                <p class="text-sm text-gray-500 mt-1">Активные правила сортировки</p>
+                            </div>
+                            
+                            <div class="p-6 space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-medium text-gray-900">Жалобы клиентов</h4>
+                                        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Письма с ключевыми словами: "жалоба", "проблема", "недоволен"</p>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-500">Приоритет: Высокий</span>
+                                        <span class="text-gray-500">47 писем</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-medium text-gray-900">Техподдержка</h4>
+                                        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Письма в отдел техподдержки</p>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-500">Приоритет: Средний</span>
+                                        <span class="text-gray-500">23 письма</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="font-medium text-gray-900">VIP клиенты</h4>
+                                        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Письма от клиентов со статусом VIP</p>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-500">Приоритет: Очень высокий</span>
+                                        <span class="text-gray-500">12 писем</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-gray-500 hover:border-primary-300 hover:text-primary-600 transition-colors">
+                                    <i class="fas fa-plus mb-2"></i>
+                                    <div class="text-sm font-medium">Добавить новое правило</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: AutomationRules -->
+                </div>
+                <!-- @END_COMPONENT: EmailManagementSection -->
+                
+                <!-- @COMPONENT: AnalyticsSection -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- @COMPONENT: PriorityChart -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Распределение по приоритету</h3>
+                            <select class="border border-gray-300 rounded-lg px-3 py-1 text-sm bg-white">
+                                <option>За неделю</option>
+                                <option>За месяц</option>
+                                <option>За квартал</option>
+                            </select>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-red-500 rounded"></div>
+                                    <span class="text-sm font-medium text-gray-700">Критический</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="w-3/4 h-full bg-red-500"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-12 text-right">124</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-orange-500 rounded"></div>
+                                    <span class="text-sm font-medium text-gray-700">Высокий</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="w-2/3 h-full bg-orange-500"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-12 text-right">289</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-yellow-500 rounded"></div>
+                                    <span class="text-sm font-medium text-gray-700">Средний</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="w-1/2 h-full bg-yellow-500"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-12 text-right">456</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-green-500 rounded"></div>
+                                    <span class="text-sm font-medium text-gray-700">Низкий</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="w-1/3 h-full bg-green-500"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-12 text-right">734</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: PriorityChart -->
+                    
+                    <!-- @COMPONENT: ResponseTimeChart -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Время ответа по категориям</h3>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-expand-alt"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-exclamation-triangle text-red-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Жалобы</p>
+                                        <p class="text-xs text-gray-500">47 активных</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-semibold text-gray-900">1.2 ч</p>
+                                    <p class="text-xs text-green-500">-15%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-tools text-blue-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Техподдержка</p>
+                                        <p class="text-xs text-gray-500">23 активных</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-semibold text-gray-900">2.8 ч</p>
+                                    <p class="text-xs text-red-500">+5%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-question-circle text-green-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Консультации</p>
+                                        <p class="text-xs text-gray-500">156 активных</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-semibold text-gray-900">4.1 ч</p>
+                                    <p class="text-xs text-green-500">-2%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-star text-purple-500 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Отзывы</p>
+                                        <p class="text-xs text-gray-500">89 активных</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-semibold text-gray-900">6.3 ч</p>
+                                    <p class="text-xs text-gray-500">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ResponseTimeChart -->
+                </div>
+                <!-- @END_COMPONENT: AnalyticsSection -->
+                
+                <!-- @COMPONENT: DataPrivacySection -->
+                <div class="bg-white rounded-xl border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Управление данными и конфиденциальность</h3>
+                        <p class="text-sm text-gray-500 mt-1">Настройки обработки персональных данных и соответствие GDPR</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-4">
+                                <h4 class="font-medium text-gray-900">Автоматическое удаление</h4>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="form-checkbox h-4 w-4 text-primary-600" checked />
+                                        <span class="ml-3 text-sm text-gray-700">Удалять письма через 90 дней</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="form-checkbox h-4 w-4 text-primary-600" />
+                                        <span class="ml-3 text-sm text-gray-700">Анонимизировать данные клиентов</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="form-checkbox h-4 w-4 text-primary-600" checked />
+                                        <span class="ml-3 text-sm text-gray-700">Логировать доступ к данным</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <h4 class="font-medium text-gray-900">Шифрование данных</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-700">База данных</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-lock mr-1"></i> AES-256
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-700">Передача данных</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-shield-alt mr-1"></i> TLS 1.3
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-700">Резервные копии</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-check mr-1"></i> Активно
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <h4 class="font-medium text-gray-900">Доступ и аудит</h4>
+                                <div class="space-y-3">
+                                    <div class="text-sm text-gray-700">
+                                        <span class="font-medium">Последний аудит:</span>
+                                        <span class="text-gray-500 ml-1">15.12.2024</span>
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        <span class="font-medium">Активных сессий:</span>
+                                        <span class="text-gray-900 ml-1">12</span>
+                                    </div>
+                                    <button class="text-sm text-primary-600 hover:text-primary-700 font-medium">
+                                        Экспорт журнала доступа
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-shield-check text-green-600 text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-900">Соответствие GDPR</h5>
+                                        <p class="text-sm text-gray-500">Все требования по защите персональных данных соблюдены</p>
+                                    </div>
+                                </div>
+                                <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium text-sm">
+                                    Создать отчёт
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: DataPrivacySection -->
+                
+            </main>
+            
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+        
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+    
+    <!-- @COMPONENT: LoadingIndicators (Hidden by default) -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center h-full">
+            <div class="bg-white rounded-lg p-8 text-center">
+                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary-500 mx-auto mb-4"></div>
+                <p class="text-gray-600">Обработка писем...</p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoadingIndicators -->
+    
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Demo interaction functionality
+            const emailItems = document.querySelectorAll('[data-mock="true"]');
+            
+            emailItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // TODO: Open email detail modal
+                    console.log('Opening email detail...');
+                });
+            });
+            
+            // TODO: Implement real-time email updates
+            // TODO: Add form validation for automation rules
+            // TODO: Connect to email processing API
+            // TODO: Implement user authentication and session management
+            // TODO: Add data export functionality
+            // TODO: Implement responsive mobile menu toggle
+        })();
+    </script>
+</body>
+</html>

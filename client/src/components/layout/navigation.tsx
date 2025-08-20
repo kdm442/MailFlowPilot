@@ -49,8 +49,8 @@ export default function Navigation() {
 
         {/* Mobile menu - simplified for now */}
         <div className="md:hidden">
-          <Link href="/">
-            <a className="text-primary font-medium">Меню</a>
+          <Link href="/" className="text-primary font-medium">
+            Меню
           </Link>
         </div>
       </div>

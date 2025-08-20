@@ -7,21 +7,38 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
-export async function apiRequest(
-  method: string,
-  url: string,
-  data?: unknown | undefined,
-): Promise<Response> {
-  const res = await fetch(url, {
+export async function apiRequest(method: string, url: string, data?: any) {
+  // Добавляем базовый путь для API
+  const fullUrl = url.startsWith('http') ? url : `http://localhost:5000${url}`;
+  console.log(`API запрос: ${method} ${fullUrl}`, data); // Добавляю логирование
+  
+  const res = await fetch(fullUrl, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: data ? JSON.stringify(data) : undefined,
-    credentials: "include",
   });
 
-  await throwIfResNotOk(res);
-  return res;
+  console.log(`API ответ: ${res.status} ${res.statusText}`); // Добавляю логирование
+
+  if (!res.ok) {
+    let errorMessage;
+    try {
+      const errorData = await res.json();
+      errorMessage = errorData.message || res.statusText;
+    } catch {
+      errorMessage = res.statusText;
+    }
+    console.error('API ошибка:', errorMessage); // Добавляю логирование
+    throw new Error(errorMessage);
+  }
+
+  const responseData = await res.json();
+  console.log('API успешный ответ:', responseData); // Добавляю логирование
+  return responseData;
 }
+
 
 type UnauthorizedBehavior = "returnNull" | "throw";
 export const getQueryFn: <T>(options: {

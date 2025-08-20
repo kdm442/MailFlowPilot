@@ -1,0 +1,472 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerFlow - Email Automation Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#64748B',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: TopNavigation -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-envelope text-white text-sm"></i>
+                    </div>
+                    <h1 class="text-xl font-semibold text-gray-900">CustomerFlow</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 ml-8">
+                    <a href="#" class="text-primary font-medium">Dashboard</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-900">Analytics</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-900">Settings</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="relative p-2 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-bell"></i>
+                    <span class="absolute top-0 right-0 w-2 h-2 bg-danger rounded-full"></span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" alt="Profile" class="w-8 h-8 rounded-full">
+                    <span class="hidden md:block text-sm font-medium text-gray-700" data-bind="user.name">Sarah Johnson</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: TopNavigation -->
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- @COMPONENT: DashboardHeader -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-2">Email Automation Dashboard</h2>
+            <p class="text-gray-600">Organize and prioritize customer emails with intelligent categorization</p>
+        </div>
+        <!-- @END_COMPONENT: DashboardHeader -->
+
+        <!-- @COMPONENT: StatsCards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-inbox text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Unprocessed</p>
+                        <p class="text-2xl font-semibold text-gray-900" data-bind="stats.unprocessed">247</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">High Priority</p>
+                        <p class="text-2xl font-semibold text-gray-900" data-bind="stats.highPriority">32</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Processed Today</p>
+                        <p class="text-2xl font-semibold text-gray-900" data-bind="stats.processedToday">158</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-purple-600"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Avg Response Time</p>
+                        <p class="text-2xl font-semibold text-gray-900" data-bind="stats.avgResponseTime">2.4h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: StatsCards -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- @COMPONENT: EmailList -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900">Incoming Emails</h3>
+                            <div class="flex items-center space-x-2">
+                                <select class="text-sm border border-gray-300 rounded-md px-3 py-1.5">
+                                    <option>All Categories</option>
+                                    <option>Complaints</option>
+                                    <option>Support</option>
+                                    <option>Sales</option>
+                                    <option>Billing</option>
+                                </select>
+                                <select class="text-sm border border-gray-300 rounded-md px-3 py-1.5">
+                                    <option>All Priorities</option>
+                                    <option>High</option>
+                                    <option>Medium</option>
+                                    <option>Low</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divide-y divide-gray-200">
+                        <!-- @MAP: emails.map(email => ( -->
+                        <div class="p-6 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-500"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-sm font-medium text-gray-900" data-bind="email.sender">Sarah Mitchell</p>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                                High Priority
+                                            </span>
+                                            <span class="text-xs text-gray-500" data-bind="email.timestamp">2 min ago</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-900 font-medium mt-1" data-bind="email.subject">Urgent: Payment processing issue with order #12345</p>
+                                    <p class="text-sm text-gray-600 mt-1" data-bind="email.preview">I've been trying to complete my payment for the past hour but keep getting an error message. This is very frustrating as I need...</p>
+                                    <div class="flex items-center space-x-4 mt-3">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-orange-100 text-orange-800">
+                                            <i class="fas fa-tag mr-1"></i>
+                                            Billing
+                                        </span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800">
+                                            <i class="fas fa-robot mr-1"></i>
+                                            Auto-categorized
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-500"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-sm font-medium text-gray-900" data-bind="email.sender">Michael Chen</p>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                                Medium Priority
+                                            </span>
+                                            <span class="text-xs text-gray-500" data-bind="email.timestamp">15 min ago</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-900 font-medium mt-1" data-bind="email.subject">Feature request: Dark mode for mobile app</p>
+                                    <p class="text-sm text-gray-600 mt-1" data-bind="email.preview">Would love to see dark mode implemented in the mobile app. Many users including myself prefer dark themes for better battery life...</p>
+                                    <div class="flex items-center space-x-4 mt-3">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-tag mr-1"></i>
+                                            Feature Request
+                                        </span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800">
+                                            <i class="fas fa-robot mr-1"></i>
+                                            Auto-categorized
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 hover:bg-gray-50 cursor-pointer" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-500"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-sm font-medium text-gray-900" data-bind="email.sender">Emily Rodriguez</p>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                                Low Priority
+                                            </span>
+                                            <span class="text-xs text-gray-500" data-bind="email.timestamp">1 hr ago</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-900 font-medium mt-1" data-bind="email.subject">Thank you for the excellent service</p>
+                                    <p class="text-sm text-gray-600 mt-1" data-bind="email.preview">I wanted to express my appreciation for the outstanding customer service I received from your team. The response was quick...</p>
+                                    <div class="flex items-center space-x-4 mt-3">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-purple-100 text-purple-800">
+                                            <i class="fas fa-tag mr-1"></i>
+                                            Feedback
+                                        </span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800">
+                                            <i class="fas fa-robot mr-1"></i>
+                                            Auto-categorized
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    
+                    <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
+                        <button class="text-sm text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-plus mr-2"></i>
+                            Load more emails
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: EmailList -->
+
+            <!-- @COMPONENT: RightSidebar -->
+            <div class="space-y-6">
+                <!-- AI Categorization Panel -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">AI Categorization</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Auto-categorization</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" value="" class="sr-only peer" checked data-implementation="Toggle auto-categorization">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Priority scoring</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" value="" class="sr-only peer" checked data-implementation="Toggle priority scoring">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        
+                        <button class="w-full bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700" data-event="click:retrainModel">
+                            <i class="fas fa-sync-alt mr-2"></i>
+                            Retrain Model
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Privacy Controls -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Privacy & Data Controls</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 block mb-2">Data Retention Period</label>
+                            <select class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
+                                <option>30 days</option>
+                                <option>90 days</option>
+                                <option>1 year</option>
+                                <option>Indefinite</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">PII Detection</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" value="" class="sr-only peer" checked data-implementation="Toggle PII detection">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Data Encryption</span>
+                            <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                <i class="fas fa-lock mr-1"></i>
+                                Enabled
+                            </span>
+                        </div>
+                        
+                        <button class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200" data-event="click:exportData">
+                            <i class="fas fa-download mr-2"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button class="w-full bg-blue-50 text-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-100 flex items-center justify-center" data-event="click:bulkCategorize">
+                            <i class="fas fa-tags mr-2"></i>
+                            Bulk Categorize
+                        </button>
+                        
+                        <button class="w-full bg-green-50 text-green-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-green-100 flex items-center justify-center" data-event="click:assignTeam">
+                            <i class="fas fa-users mr-2"></i>
+                            Assign to Team
+                        </button>
+                        
+                        <button class="w-full bg-orange-50 text-orange-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-100 flex items-center justify-center" data-event="click:createRule">
+                            <i class="fas fa-plus mr-2"></i>
+                            Create Automation Rule
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: RightSidebar -->
+        </div>
+
+        <!-- @COMPONENT: AutomationRules -->
+        <div class="mt-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900">Automation Rules</h3>
+                        <button class="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700" data-event="click:addRule">
+                            <i class="fas fa-plus mr-2"></i>
+                            Add Rule
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <!-- @MAP: automationRules.map(rule => ( -->
+                        <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-900" data-bind="rule.name">High Priority Billing Issues</h4>
+                                        <p class="text-xs text-gray-600" data-bind="rule.description">Auto-escalate emails containing "urgent", "billing", "payment" to priority queue</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-gray-500" data-bind="rule.triggered">Triggered 23 times today</span>
+                                    <button class="text-gray-400 hover:text-gray-600" data-event="click:editRule">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-red-600" data-event="click:deleteRule">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-900" data-bind="rule.name">Feature Request Categorization</h4>
+                                        <p class="text-xs text-gray-600" data-bind="rule.description">Auto-categorize emails containing "feature", "request", "suggestion" as product feedback</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-gray-500" data-bind="rule.triggered">Triggered 8 times today</span>
+                                    <button class="text-gray-400 hover:text-gray-600" data-event="click:editRule">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-red-600" data-event="click:deleteRule">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-900" data-bind="rule.name">VIP Customer Priority</h4>
+                                        <p class="text-xs text-gray-600" data-bind="rule.description">Auto-assign high priority to emails from VIP customer list</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-gray-500" data-bind="rule.triggered">Triggered 4 times today</span>
+                                    <button class="text-gray-400 hover:text-gray-600" data-event="click:editRule">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-gray-400 hover:text-red-600" data-event="click:deleteRule">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AutomationRules -->
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Simulated data for demonstration
+            // TODO: Replace with actual API calls
+            
+            // Mock interaction handlers
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-event*="click:"]')) {
+                    const action = e.target.getAttribute('data-event').split(':')[1];
+                    console.log(`Action triggered: ${action}`);
+                    // TODO: Implement actual action handlers
+                }
+            });
+
+            // Mock real-time updates
+            function updateStats() {
+                // TODO: Implement real-time stats updates via WebSocket or polling
+                console.log('Updating stats...');
+            }
+
+            // Initialize dashboard
+            function initDashboard() {
+                // TODO: Initialize email polling, websocket connections, etc.
+                console.log('Dashboard initialized');
+            }
+
+            initDashboard();
+        })();
+    </script>
+</body>
+</html>

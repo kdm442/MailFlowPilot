@@ -81,6 +81,60 @@ export class MemStorage implements IStorage {
     this.trainingTypes.set(beginnerType.id, beginnerType);
     this.trainingTypes.set(advancedType.id, advancedType);
     this.trainingTypes.set(personalType.id, personalType);
+
+    // Default trainers
+    const trainer1: Trainer = {
+      id: "trainer-1",
+      name: "Иван Петров",
+      phone: "+7 (999) 123-45-67",
+      email: "ivan@example.com",
+      hourlyRate: "1500.00",
+      specializations: ["бокс", "кикбоксинг"],
+      isActive: true
+    };
+
+    const trainer2: Trainer = {
+      id: "trainer-2",
+      name: "Мария Сидорова",
+      phone: "+7 (999) 987-65-43",
+      email: "maria@example.com",
+      hourlyRate: "1200.00",
+      specializations: ["йога", "пилатес"],
+      isActive: true
+    };
+
+    this.trainers.set(trainer1.id, trainer1);
+    this.trainers.set(trainer2.id, trainer2);
+
+    // Default students
+    const student1: Student = {
+      id: "student-1",
+      name: "Алексей Козлов",
+      age: 15,
+      phone: "+7 (999) 111-22-33",
+      parentName: "Ольга Козлова",
+      parentPhone: "+7 (999) 111-22-34",
+      membershipType: "monthly",
+      membershipExpiry: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // +30 дней
+      remainingSessions: 8,
+      isActive: true
+    };
+
+    const student2: Student = {
+      id: "student-2",
+      name: "Елена Морозова",
+      age: 12,
+      phone: "+7 (999) 444-55-66",
+      parentName: "Дмитрий Морозов",
+      parentPhone: "+7 (999) 444-55-67",
+      membershipType: "quarterly",
+      membershipExpiry: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // +90 дней
+      remainingSessions: 20,
+      isActive: true
+    };
+
+    this.students.set(student1.id, student1);
+    this.students.set(student2.id, student2);
   }
 
   // Trainers

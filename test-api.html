@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 4px; }
+        .error { background: #f8d7da; color: #721c24; }
+        .success { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <h1>Тест API для MailFlowPilot</h1>
+    
+    <div class="test-section">
+        <h3>Тест получения тренеров</h3>
+        <button onclick="testGetTrainers()">Получить тренеров</button>
+        <div id="trainers-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест получения учеников</h3>
+        <button onclick="testGetStudents()">Получить учеников</button>
+        <div id="students-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест получения типов тренировок</h3>
+        <button onclick="testGetTrainingTypes()">Получить типы тренировок</button>
+        <div id="training-types-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест создания занятия</h3>
+        <button onclick="testCreateSession()">Создать тестовое занятие</button>
+        <div id="create-session-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function testGetTrainers() {
+            const resultDiv = document.getElementById('trainers-result');
+            try {
+                resultDiv.innerHTML = 'Загрузка...';
+                const data = await makeRequest(`${API_BASE}/api/trainers`);
+                resultDiv.innerHTML = `<div class="success">Успешно! Получено тренеров: ${data.length}</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        async function testGetStudents() {
+            const resultDiv = document.getElementById('students-result');
+            try {
+                resultDiv.innerHTML = 'Загрузка...';
+                const data = await makeRequest(`${API_BASE}/api/students`);
+                resultDiv.innerHTML = `<div class="success">Успешно! Получено учеников: ${data.length}</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        async function testGetTrainingTypes() {
+            const resultDiv = document.getElementById('training-types-result');
+            try {
+                resultDiv.innerHTML = 'Загрузка...';
+                const data = await makeRequest(`${API_BASE}/api/training-types`);
+                resultDiv.innerHTML = `<div class="success">Успешно! Получено типов тренировок: ${data.length}</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        async function testCreateSession() {
+            const resultDiv = document.getElementById('create-session-result');
+            try {
+                resultDiv.innerHTML = 'Загрузка...';
+                
+                // Сначала получаем необходимые данные
+                const [trainers, trainingTypes, students] = await Promise.all([
+                    makeRequest(`${API_BASE}/api/trainers`),
+                    makeRequest(`${API_BASE}/api/training-types`),
+                    makeRequest(`${API_BASE}/api/students`)
+                ]);
+
+                if (trainers.length === 0 || trainingTypes.length === 0 || students.length === 0) {
+                    throw new Error('Недостаточно данных для создания занятия');
+                }
+
+                const testSession = {
+                    trainerId: trainers[0].id,
+                    trainingTypeId: trainingTypes[0].id,
+                    startTime: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // Завтра
+                    endTime: new Date(Date.now() + 24 * 60 * 60 * 1000 + 60 * 60 * 1000).toISOString(), // Завтра + 1 час
+                    studentIds: [students[0].id],
+                    status: "scheduled",
+                    revenue: "1500.00",
+                    trainerPayment: "1000.00"
+                };
+
+                const data = await makeRequest(`${API_BASE}/api/sessions`, {
+                    method: 'POST',
+                    body: JSON.stringify(testSession)
+                });
+
+                resultDiv.innerHTML = `<div class="success">Успешно! Занятие создано</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
